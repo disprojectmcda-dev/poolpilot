@@ -1,0 +1,631 @@
+
+<style>
+  .w{font-family:var(--font-mono);padding:1rem 0}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:.5px solid var(--color-border-tertiary)}
+  .brand-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--color-text-info),var(--color-text-success));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:13px}
+  .brand-name{font-size:18px;font-weight:600;color:var(--color-text-primary);letter-spacing:-.01em}
+  .brand-sub{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.08em;margin-left:auto}
+  .sh{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .cd{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px}
+  .chi{background:var(--color-background-secondary);border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+  .cd-warn{background:var(--color-background-warning);border:.5px solid var(--color-border-warning);border-radius:var(--border-radius-md);padding:12px 14px}
+  .cd-info{background:var(--color-background-info);border:.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:12px 14px}
+  .cd-success{background:var(--color-background-success);border:.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:12px 14px}
+  .cd-ok{background:var(--color-background-success);border:.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:12px 14px;opacity:.85}
+  .cd-input-init{background:var(--color-background-primary);border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+  .cd-fees{background:var(--color-background-primary);border:.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:12px 14px}
+  .cd-comp{background:var(--color-background-primary);border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+  .ml{font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
+  .mv{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+  .mv2{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-top:2px}
+  .ms{font-size:11px;color:var(--color-text-secondary);margin-top:3px}
+  .il{font-size:12px;color:var(--color-text-secondary);margin-bottom:3px}
+  .il-pct{font-size:11px;color:var(--color-text-info);margin-top:4px;font-weight:500}
+  .dv{height:.5px;background:var(--color-border-tertiary);margin:1.25rem 0}
+  .dv2{height:.5px;background:var(--color-border-tertiary);margin:1.25rem 0;opacity:.5}
+  .cb{background:var(--color-background-info);border-left:3px solid var(--color-border-info);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:9px 13px;font-size:12px;color:var(--color-text-secondary);margin-bottom:12px}
+  .subtitle{font-size:12px;color:var(--color-text-secondary);margin:14px 0 6px 0;font-weight:500}
+  .submodule-title{font-size:13px;color:var(--color-text-primary);margin:18px 0 8px 0;font-weight:500;display:flex;align-items:center;gap:8px}
+  .submodule-title::before{content:'';display:block;width:3px;height:14px;background:var(--color-text-info);border-radius:2px}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th{text-align:right;padding:7px 5px;font-size:10px;color:var(--color-text-tertiary);font-weight:500;letter-spacing:.05em;text-transform:uppercase;border-bottom:.5px solid var(--color-border-tertiary);white-space:nowrap}
+  th:first-child{text-align:left}
+  td{text-align:right;padding:6px 5px;border-bottom:.5px solid var(--color-border-tertiary);white-space:nowrap}
+  td:first-child{text-align:left}
+  tr.recover td{background:var(--color-background-success);color:var(--color-text-success);font-weight:500}
+  input[type=range]{width:100%}
+  select,input[type=number]{width:100%}
+  .pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500}
+  .pill-g{background:var(--color-background-success);color:var(--color-text-success)}
+  .pill-w{background:var(--color-background-warning);color:var(--color-text-warning)}
+  .pill-r{background:var(--color-background-danger);color:var(--color-text-danger)}
+  .toggle-row{display:flex;gap:6px;margin-bottom:6px}
+  .toggle-btn{flex:1;padding:4px 8px;font-size:11px;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;text-align:center}
+  .toggle-btn.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info);font-weight:500}
+  .delta-up{color:var(--color-text-danger)}
+  .delta-down{color:var(--color-text-success)}
+</style>
+
+<div class="w">
+<h2 class="sr-only">PoolPilot — Sección 5 agregada para ajuste de rangos in-range</h2>
+
+<div class="brand">
+  <div class="brand-mark">⛵</div>
+  <div>
+    <div class="brand-name">PoolPilot</div>
+    <div style="font-size:11px;color:var(--color-text-tertiary)">simulador de estrategias DeFi · Uniswap v3</div>
+  </div>
+  <div class="brand-sub">módulo: gestión de pool</div>
+</div>
+
+<!-- SECCIÓN 1 -->
+<div style="margin-bottom:1.25rem">
+  <div class="sh">1 · estado de la pool (inicial y al salir)</div>
+  <div class="subtitle">estado inicial — al abrir la pool</div>
+  <div class="g4" style="margin-bottom:10px">
+    <div class="cd-input-init"><div class="il">Capital inicial C0 (USD)</div><input type="number" id="C0" value="1000" min="100" max="10000000" step="50"></div>
+    <div class="cd-input-init"><div class="il">Precio ETH al abrir P0 (USD)</div><input type="number" id="P0" value="1800" min="100" max="100000" step="10"></div>
+    <div class="cd-input-init"><div class="il">Pa original (USD)</div><input type="number" id="Pa" value="1710" min="1" max="100000" step="1"><div class="il-pct" id="Pa-pct">—</div></div>
+    <div class="cd-input-init"><div class="il">Pb original (USD)</div><input type="number" id="Pb" value="2070" min="1" max="100000" step="1"><div class="il-pct" id="Pb-pct">—</div></div>
+  </div>
+  <div class="g4" style="margin-bottom:10px">
+    <div class="chi"><div class="ml">composición inicial</div><div class="mv" id="d-comp-init" style="font-size:14px">—</div><div class="ms" id="d-comp-init-sub">—</div></div>
+    <div class="chi"><div class="ml">liquidez L</div><div class="mv" id="d-l-init">—</div><div class="ms">virtual liquidity</div></div>
+    <div class="chi"><div class="ml">amplitud rango inicial</div><div class="mv" id="d-width-init">—</div><div class="ms" id="d-width-init-sub">—</div></div>
+    <div class="chi"><div class="ml">eficiencia capital inicial</div><div class="mv" id="d-ce-init">—</div><div class="ms">CE vs full-range</div></div>
+  </div>
+  <div class="subtitle">rendimiento esperado de la pool</div>
+  <div class="g3" style="margin-bottom:10px">
+    <div class="cd-input-init"><div class="il">APR base — full-range pool (%/año)</div><input type="number" id="baseApr" value="2.63" min="0.1" max="200" step="0.01"><div class="ms" style="margin-top:5px">APR sin concentrar · efectivo = base × CE</div></div>
+    <div class="cd-fees"><div class="ml">fees esperados</div><div class="mv" style="color:var(--color-text-success)" id="d-fees30">—</div><div class="mv2" style="color:var(--color-text-success)" id="d-feesDay">—</div><div class="ms">en 30 días · por día</div></div>
+    <div class="cd-fees"><div class="ml">APR efectivo</div><div class="mv" style="color:var(--color-text-success)" id="d-aprY">—</div><div class="mv2" style="color:var(--color-text-success)" id="d-aprM">—</div><div class="ms">anual · mensual</div></div>
+  </div>
+  <div class="subtitle" style="color:var(--color-text-warning)">estado al salir por Pa (precio cae)</div>
+  <div class="g4" style="margin-bottom:10px">
+    <div class="cd-warn"><div class="ml">capital al salir</div><div class="mv" id="d-c1">—</div><div class="ms" id="d-c1-sub">—</div></div>
+    <div class="cd-warn"><div class="ml">desvalorización</div><div class="mv" id="d-loss">—</div><div class="ms" id="d-loss-pct">—</div></div>
+    <div class="cd-warn"><div class="ml">composición al salir</div><div class="mv" id="d-comp-exit-pa" style="font-size:14px">—</div><div class="ms">100% ETH · 0 USDC</div></div>
+    <div class="cd"><div class="ml">techo HODL (ETH × P0)</div><div class="mv" id="d-hodl">—</div><div class="ms" id="d-hodl-sub">—</div></div>
+  </div>
+  <div class="subtitle" style="color:var(--color-text-success)">estado al salir por Pb (precio sube)</div>
+  <div class="g4">
+    <div class="cd-ok"><div class="ml">capital al salir</div><div class="mv" id="d-c1pb">—</div><div class="ms" id="d-c1pb-sub">—</div></div>
+    <div class="cd-ok"><div class="ml">valorización</div><div class="mv" id="d-gain">—</div><div class="ms" id="d-gain-pct">—</div></div>
+    <div class="cd-ok"><div class="ml">composición al salir</div><div class="mv" id="d-comp-exit-pb" style="font-size:14px">—</div><div class="ms">0 ETH · 100% USDC</div></div>
+    <div class="cd"><div class="ml">precio promedio acumulado</div><div class="mv" id="d-avgPrice">—</div><div class="ms" id="d-avgPrice-sub">USDC al Pb / ETH al Pa</div></div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- SECCIÓN 2 -->
+<div style="margin-bottom:1.25rem">
+  <div class="sh">2 · reajuste de la pool (después de salir por Pa)</div>
+  <div class="cb"><strong>Capital actual</strong> y <strong>precio actual</strong> pueden diferir de los valores al salir si pasó tiempo entre la salida y el reajuste.</div>
+  <div class="subtitle">parámetros del reajuste</div>
+  <div class="g5" style="margin-bottom:14px">
+    <div class="cd"><div class="il">Capital actual (USD)</div><input type="number" id="capActual" value="" min="0" step="10"><div class="ms" id="capActualHint" style="margin-top:4px">—</div></div>
+    <div class="cd"><div class="il">Precio actual ETH (USD)</div><input type="number" id="precioActual" value="" min="100" step="10"><div class="ms" id="precioActualHint" style="margin-top:4px">—</div></div>
+    <div class="cd">
+      <div class="il">Nuevo Pa</div>
+      <div class="toggle-row">
+        <button class="toggle-btn active" id="paMode-pct" data-mode="pct">%</button>
+        <button class="toggle-btn" id="paMode-usd" data-mode="usd">USD</button>
+      </div>
+      <input type="number" id="paNewPctInput" value="-5" min="-50" max="-0.5" step="0.5">
+      <input type="number" id="paNewUsdInput" value="" min="1" step="1" style="display:none">
+      <div class="ms" id="paNewHint" style="margin-top:4px">—</div>
+    </div>
+    <div class="cd" style="border-color:var(--color-border-success)"><div class="il" style="color:var(--color-text-success)">Precio objetivo recuperación</div><input type="number" id="targetPrice" value="2000" min="100" max="100000" step="10"><div class="ms" id="targetPctHint" style="margin-top:4px">—</div></div>
+    <div class="cd"><div class="il">Capital objetivo a recuperar</div><div id="d-c0-mirror" style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin-top:6px">—</div><div class="ms">= C0 (sección 1)</div></div>
+  </div>
+  <div class="subtitle" style="color:var(--color-text-success)">¿qué Pb necesitas para recuperar C0?</div>
+  <div id="solution-card"></div>
+</div>
+
+<div class="dv"></div>
+
+<!-- SECCIÓN 3 -->
+<div style="margin-bottom:1.25rem">
+  <div class="sh">3 · proyección con Pb elegido</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="cd"><div class="il">Pb manual — % desde precio actual</div><input type="number" id="pbManual" value="50" min="1" max="500" step="0.5"><input type="range" id="pbManualSlider" min="1" max="200" value="50" step="0.5" style="margin-top:4px"></div>
+    <div class="cd"><div class="il">Recuperación con este Pb</div><div id="pbManualResult" style="margin-top:4px">—</div></div>
+  </div>
+  <div style="overflow-x:auto"><table id="tbl-proj"></table></div>
+</div>
+
+<div class="dv"></div>
+
+<!-- SECCIÓN 4 -->
+<div style="margin-bottom:1.25rem">
+  <div class="sh">4 · estrategia de reinyección de capital</div>
+  <div class="submodule-title">4·a · reinyección directa</div>
+  <div class="g5" style="margin-bottom:14px">
+    <div class="cd" style="border-color:var(--color-border-info)"><div class="il" style="color:var(--color-text-info)">Cantidad a reinyectar (USD)</div><input type="number" id="reinject" value="200" min="0" max="1000000" step="50"><input type="range" id="reinjectSlider" min="0" max="2000" value="200" step="10" style="margin-top:4px"></div>
+    <div class="cd"><div class="il">Capital actual + reinyección</div><div id="d-cap-rein" style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin-top:6px">—</div><div class="ms" id="d-cap-rein-sub">—</div></div>
+    <div class="cd"><div class="il">Capital objetivo + reinyección</div><div id="d-c0-rein" style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin-top:6px">—</div><div class="ms" id="d-c0-rein-sub">—</div></div>
+    <div class="cd"><div class="il">Pa nuevo (heredado §2)</div><div id="d-pa-h" style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin-top:6px">—</div><div class="ms" id="d-pa-h-sub">—</div></div>
+    <div class="cd"><div class="il">Precio objetivo (heredado §2)</div><div id="d-tp-h" style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin-top:6px">—</div><div class="ms" id="d-tp-h-sub">—</div></div>
+  </div>
+  <div id="solution-card-rein"></div>
+
+  <div class="dv2"></div>
+
+  <div class="submodule-title">4·b · planificador de reserva ante caída</div>
+  <div class="g5" style="margin-bottom:14px">
+    <div class="cd" style="border-color:var(--color-border-warning)"><div class="il" style="color:var(--color-text-warning)">Precio ETH si cae (USD)</div><input type="number" id="priceFall" value="" min="100" step="10"><input type="range" id="priceFallSlider" min="100" step="10" value="" style="margin-top:4px"><div class="ms" id="priceFallHint" style="margin-top:4px">—</div></div>
+    <div class="cd"><div class="il">Pa nuevo deseado (% desde X)</div><input type="number" id="paFallPct" value="-5" min="-50" max="-0.5" step="0.5"><input type="range" id="paFallSlider" min="-50" max="-0.5" value="-5" step="0.5" style="margin-top:4px"></div>
+    <div class="cd"><div class="il">Pb nuevo deseado (% desde X)</div><input type="number" id="pbFallPct" value="15" min="0.5" max="100" step="0.5"><input type="range" id="pbFallSlider" min="0.5" max="100" value="15" step="0.5" style="margin-top:4px"></div>
+    <div class="cd"><div class="il">Amplitud rango deseado</div><div id="d-fall-width" style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin-top:6px">—</div><div class="ms" id="d-fall-rangeUsd">—</div></div>
+    <div class="cd"><div class="il">ETH disponibles</div><div id="d-eth-held" style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin-top:6px">—</div><div class="ms" id="d-eth-held-sub">heredado §2</div></div>
+  </div>
+  <div id="fall-solution-card"></div>
+</div>
+
+<div class="dv"></div>
+
+<!-- SECCIÓN 5 — NUEVA -->
+<div>
+  <div class="sh">5 · ajuste de rangos (pool aún dentro de rango)</div>
+  <div class="cb">Simula si conviene reajustar el rango antes de que la pool salga por Pa o por Pb. Ambas pools comparten <strong>capital actual</strong> y <strong>precio actual</strong>; la única diferencia es el rango [Pa, Pb]. Útil para evaluar trade-off entre rango estrecho (alto APR, alto riesgo de salida) vs amplio (bajo APR, más seguro).</div>
+
+  <div class="submodule-title">5·a · pool actual</div>
+  <div class="g4" style="margin-bottom:12px">
+    <div class="cd-input-init"><div class="il">Capital actual pool (USD)</div><input type="number" id="capPool5" value="1000" min="0" step="50"></div>
+    <div class="cd-input-init"><div class="il">Precio actual ETH (USD)</div><input type="number" id="P5" value="1800" min="100" step="10"></div>
+    <div class="cd-input-init"><div class="il">Pa actual (USD)</div><input type="number" id="Pa5cur" value="1710" min="1" step="1"><div class="il-pct" id="Pa5cur-pct">—</div></div>
+    <div class="cd-input-init"><div class="il">Pb actual (USD)</div><input type="number" id="Pb5cur" value="2070" min="1" step="1"><div class="il-pct" id="Pb5cur-pct">—</div></div>
+  </div>
+  <div id="pool5-current"></div>
+
+  <div class="submodule-title">5·b · pool propuesta (reajuste sin salir de rango)</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="cd">
+      <div class="il">Pa nuevo</div>
+      <div class="toggle-row">
+        <button class="toggle-btn active" id="paFutMode-usd" data-mode="usd">USD</button>
+        <button class="toggle-btn" id="paFutMode-pct" data-mode="pct">%</button>
+      </div>
+      <input type="number" id="paFutUsdInput" value="1620" min="1" step="1">
+      <input type="number" id="paFutPctInput" value="-10" min="-50" max="-0.5" step="0.5" style="display:none">
+      <div class="ms" id="paFutHint" style="margin-top:4px">—</div>
+    </div>
+    <div class="cd">
+      <div class="il">Pb nuevo</div>
+      <div class="toggle-row">
+        <button class="toggle-btn active" id="pbFutMode-usd" data-mode="usd">USD</button>
+        <button class="toggle-btn" id="pbFutMode-pct" data-mode="pct">%</button>
+      </div>
+      <input type="number" id="pbFutUsdInput" value="2160" min="1" step="1">
+      <input type="number" id="pbFutPctInput" value="20" min="0.5" max="200" step="0.5" style="display:none">
+      <div class="ms" id="pbFutHint" style="margin-top:4px">—</div>
+    </div>
+  </div>
+  <div id="pool5-future"></div>
+
+  <div class="submodule-title">5·c · comparativa pool actual vs propuesta</div>
+  <div id="pool5-compare"></div>
+</div>
+</div>
+
+<script>
+const f0=(n,d=0)=>isFinite(n)?n.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const fu=n=>isFinite(n)?'$'+f0(n,0):'—';
+const fpct=(n,d=1)=>isFinite(n)?(n>=0?'+':'')+f0(n,d)+'%':'—';
+
+function calcL(inv,P,Pa,Pb){const a=Math.sqrt(P),b=Math.sqrt(Pa),c=Math.sqrt(Pb),d=2*a-b-P/c;return d>0?inv/d:0;}
+function calcPos(P,Pa,Pb,L){
+  const a=Math.sqrt(P),b=Math.sqrt(Pa),c=Math.sqrt(Pb);
+  if(P<=Pa){const eth=L*(1/b-1/c);return{eth,usdc:0,val:eth*P};}
+  if(P>=Pb){const usdc=L*(c-b);return{eth:0,usdc,val:usdc};}
+  const eth=L*(1/a-1/c),usdc=L*(a-b);
+  return{eth,usdc,val:eth*P+usdc};
+}
+function calcCE(loPct,hiPct){const d=2-Math.sqrt(1+loPct/100)-1/Math.sqrt(1+hiPct/100);return d>0?2/d:0;}
+function exitValuePa(C0, P0, Pa, Pb){const L=calcL(C0,P0,Pa,Pb);const eth=L*(1/Math.sqrt(Pa)-1/Math.sqrt(Pb));return{eth,val:eth*Pa,L};}
+function exitValuePb(C0, P0, Pa, Pb){const L=calcL(C0,P0,Pa,Pb);const usdc=L*(Math.sqrt(Pb)-Math.sqrt(Pa));return{usdc,val:usdc,L};}
+
+function solvePbForRecovery(C0_target, C_actual, P_actual, Pa_new, P_target){
+  const m=Math.sqrt(P_actual),k=Math.sqrt(Pa_new);
+  const A=C_actual,B=k*(C0_target-C_actual)-2*C0_target*m,Cc=C0_target*m*m;
+  const disc=B*B-4*A*Cc;
+  if(disc>=0){
+    const u1=(-B+Math.sqrt(disc))/(2*A),u2=(-B-Math.sqrt(disc))/(2*A);
+    const cands=[u1,u2].filter(u=>u>k&&u*u>=P_actual).sort((a,b)=>a-b);
+    for(const u of cands){const Pb=u*u;if(Pb<=P_target)return{Pb,case:1};}
+  }
+  const t=Math.sqrt(P_target);
+  const num=C_actual*(2*t-k)-C0_target*(2*m-k),den=C_actual*P_target-C0_target*P_actual;
+  if(Math.abs(den)<1e-9)return{Pb:null,reason:'degenerate'};
+  const v=num/den;
+  if(v<=0)return{Pb:null,reason:'no recovery possible'};
+  const Pb_c2=1/(v*v);
+  if(Pb_c2>P_target&&Pb_c2>Pa_new)return{Pb:Pb_c2,case:2};
+  return{Pb:null,reason:'no valid solution'};
+}
+
+function calcReinjectionNeeded(C0_target,ETH_held,X,Pa_new,Pb_new,P_target){
+  const sqrtX=Math.sqrt(X),sqrtPa=Math.sqrt(Pa_new),sqrtPb=Math.sqrt(Pb_new);
+  if(X<=Pa_new||X>=Pb_new)return{R:null,reason:'X debe estar dentro del rango [Pa_new, Pb_new]'};
+  const g=2*sqrtX-sqrtPa-X/sqrtPb;
+  if(g<=0)return{R:null,reason:'denominador L inválido'};
+  let f,caseN;
+  if(P_target>=Pb_new){f=sqrtPb-sqrtPa;caseN=1;}
+  else if(P_target>Pa_new){const sqrtPt=Math.sqrt(P_target);f=2*sqrtPt-sqrtPa-P_target/sqrtPb;caseN=2;}
+  else return{R:null,reason:'precio objetivo debajo del nuevo Pa'};
+  const C_held=ETH_held*X;
+  const denom=f-g;
+  if(Math.abs(denom)<1e-9)return{R:null,reason:'rango no permite recuperación adicional'};
+  return{R:(C0_target*g-C_held*f)/denom,caseN,C_held,f,g};
+}
+
+function projectedValue(C,P,Pa,Pb,P_target){const L=calcL(C,P,Pa,Pb);if(L<=0)return{val:NaN,eth:NaN,usdc:NaN,L:0};const pos=calcPos(P_target,Pa,Pb,L);return{...pos,L};}
+
+function buildSolutionHTML(opts){
+  const {sol,C_target,C_capital,P_actual,Pa_new,paNewPct,baseApr,label,isReinjection,ethDisponible,prevPbResult,reinjAmount}=opts;
+  if(sol.Pb===null||!isFinite(sol.Pb))return `<div class="cd-warn"><div class="ml" style="color:var(--color-text-warning)">sin solución</div><div style="margin-top:6px;font-size:12px">No es matemáticamente posible recuperar ${fu(C_target)}.</div><div class="ms" style="margin-top:4px">Razón: ${sol.reason}.</div></div>`;
+  const PbOpt=sol.Pb,pbVsActual=(PbOpt/P_actual-1)*100,newWidth=pbVsActual-paNewPct;
+  const L_new=calcL(C_capital,P_actual,Pa_new,PbOpt);
+  const init_pos=calcPos(P_actual,Pa_new,PbOpt,L_new);
+  const eth_to_sell=ethDisponible-init_pos.eth;
+  const avgPrice=Math.sqrt(Pa_new*PbOpt);
+  const CE_new=calcCE(paNewPct,pbVsActual);
+  const effApr_new=baseApr*CE_new;
+  const monthlyPct_new=effApr_new/12*100;
+  const dailyFees_new=C_capital*effApr_new/365;
+  const fees30_new=dailyFees_new*30;
+  let comparison='';
+  if(isReinjection&&prevPbResult&&prevPbResult.Pb&&reinjAmount>0){
+    const dPb=PbOpt-prevPbResult.Pb,dPbPct=(PbOpt/prevPbResult.Pb-1)*100;
+    const arrCls=dPb<0?'delta-down':'delta-up',arrSym=dPb<0?'↓':'↑';
+    comparison=`<div style="margin-top:10px;padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:11.5px;color:var(--color-text-secondary)"><strong>vs. sin reinyección (§2):</strong> Pb sin = ${fu(prevPbResult.Pb)}, con = ${fu(PbOpt)} <span class="${arrCls}" style="font-weight:500">${arrSym} ${fpct(Math.abs(dPbPct),1)}</span></div>`;
+  } else if(isReinjection&&reinjAmount===0){comparison=`<div style="margin-top:10px;font-size:11.5px;color:var(--color-text-secondary)">Con reinyección = $0, idéntico a §2.</div>`;}
+  const ethSellLabel=eth_to_sell>=0?`<strong>vender</strong> ${f0(eth_to_sell,4)} ETH ≈ ${fu(eth_to_sell*P_actual)}`:`<strong>comprar</strong> ${f0(Math.abs(eth_to_sell),4)} ETH ≈ ${fu(Math.abs(eth_to_sell)*P_actual)}`;
+  return `<div class="cd-success">
+    <div class="ml" style="color:var(--color-text-success)">${label} — Pb mínimo para recuperar ${fu(C_target)}</div>
+    <div class="g3" style="margin-top:10px;margin-bottom:10px">
+      <div><div class="ms">nuevo rango Pa — Pb</div><div class="mv" style="color:var(--color-text-success);font-size:18px">${fu(Pa_new)} — ${fu(PbOpt)}</div><div class="ms">${fpct(paNewPct,1)} / ${fpct(pbVsActual,1)} desde actual</div></div>
+      <div><div class="ms">amplitud nuevo rango</div><div class="mv" style="color:var(--color-text-success);font-size:22px">${f0(newWidth,1)}%</div><div class="ms">total Pa↔Pb</div></div>
+      <div><div class="ms">Pb % desde precio actual</div><div class="mv" style="color:var(--color-text-success);font-size:22px">${fpct(pbVsActual,1)}</div><div class="ms">${fu(P_actual)} → ${fu(PbOpt)}</div></div>
+    </div>
+    <div class="g3" style="margin-bottom:10px">
+      <div class="cd-comp"><div class="ml">composición nueva pool</div><div class="mv" style="font-size:14px">${f0(init_pos.eth,4)} ETH</div><div class="mv2">+ ${fu(init_pos.usdc)} USDC</div><div class="ms">al precio ${fu(P_actual)}</div></div>
+      <div class="cd-comp"><div class="ml">acción para armar</div><div class="mv" style="font-size:13px">${ethSellLabel}</div><div class="ms">tienes ${f0(ethDisponible,4)} ETH${reinjAmount>0?' + '+fu(reinjAmount)+' USDC':''}</div></div>
+      <div class="cd-comp"><div class="ml">precio promedio acumulado</div><div class="mv">${fu(avgPrice)}</div><div class="ms">= √(Pa × Pb)</div></div>
+    </div>
+    <div class="g2" style="margin-bottom:10px">
+      <div class="cd-fees"><div class="ml">fees esperados</div><div class="mv" style="color:var(--color-text-success)">${fu(fees30_new)}</div><div class="mv2" style="color:var(--color-text-success)">${fu(dailyFees_new)}/día</div><div class="ms">30 días · CE ${f0(CE_new,1)}×</div></div>
+      <div class="cd-fees"><div class="ml">APR efectivo</div><div class="mv" style="color:var(--color-text-success)">${f0(effApr_new*100,1)}%</div><div class="mv2" style="color:var(--color-text-success)">${f0(monthlyPct_new,2)}% / mes</div><div class="ms">anual · mensual</div></div>
+    </div>
+    ${comparison}
+  </div>`;
+}
+
+// ═══════════ SECCIÓN 5: builders ═══════════
+function buildPool5State(C,P,Pa,Pb,baseApr){
+  const valid=Pa<P&&P<Pb&&Pa>0&&C>0;
+  if(!valid)return{valid:false};
+  const L=calcL(C,P,Pa,Pb);
+  const pos=calcPos(P,Pa,Pb,L);
+  const paPct=(Pa/P-1)*100,pbPct=(Pb/P-1)*100,width=pbPct-paPct;
+  const CE=calcCE(paPct,pbPct);
+  const effApr=baseApr*CE,monthlyPct=effApr/12*100;
+  const dailyFees=C*effApr/365,fees30=dailyFees*30;
+  const ethAtPa=L*(1/Math.sqrt(Pa)-1/Math.sqrt(Pb));
+  const valAtPa=ethAtPa*Pa;
+  const lossPa=valAtPa-C,lossPctPa=(valAtPa/C-1)*100;
+  const usdcAtPb=L*(Math.sqrt(Pb)-Math.sqrt(Pa));
+  const gainPb=usdcAtPb-C,gainPctPb=(usdcAtPb/C-1)*100;
+  return{valid:true,L,pos,paPct,pbPct,width,CE,effApr,monthlyPct,dailyFees,fees30,ethAtPa,valAtPa,lossPa,lossPctPa,usdcAtPb,gainPb,gainPctPb,Pa,Pb,P,C};
+}
+
+function buildPool5HTML(s){
+  if(!s.valid)return `<div class="cd-warn" style="font-size:12px">Pa &lt; P &lt; Pb requerido, y capital &gt; 0.</div>`;
+  const lossCol=s.lossPa>=0?'var(--color-text-success)':'var(--color-text-danger)';
+  const gainCol=s.gainPb>=0?'var(--color-text-success)':'var(--color-text-danger)';
+  return `
+    <div class="g4" style="margin-bottom:10px">
+      <div class="chi"><div class="ml">composición</div><div class="mv" style="font-size:14px">${f0(s.pos.eth,4)} ETH</div><div class="mv2">+ ${fu(s.pos.usdc)} USDC</div><div class="ms">L = ${f0(s.L,2)}</div></div>
+      <div class="chi"><div class="ml">amplitud · CE</div><div class="mv">${f0(s.width,1)}% · ${f0(s.CE,1)}×</div><div class="ms">${fu(s.Pa)} — ${fu(s.Pb)}</div></div>
+      <div class="cd-fees"><div class="ml">APR efectivo</div><div class="mv" style="color:var(--color-text-success)">${f0(s.effApr*100,1)}%</div><div class="mv2" style="color:var(--color-text-success)">${f0(s.monthlyPct,2)}% / mes</div><div class="ms">anual · mensual</div></div>
+      <div class="cd-fees"><div class="ml">fees esperados</div><div class="mv" style="color:var(--color-text-success)">${fu(s.fees30)}</div><div class="mv2" style="color:var(--color-text-success)">${fu(s.dailyFees)}/día</div><div class="ms">en 30 días · por día</div></div>
+    </div>
+    <div class="g2">
+      <div class="cd-warn"><div class="ml" style="color:var(--color-text-warning)">estado al salir por Pa</div><div class="mv">${fu(s.valAtPa)}</div><div class="mv2" style="color:${lossCol}">${s.lossPa>=0?'+':''}${fu(s.lossPa)} (${fpct(s.lossPctPa,2)})</div><div class="ms">${f0(s.ethAtPa,4)} ETH · 100% ETH a precio ${fu(s.Pa)}</div></div>
+      <div class="cd-ok"><div class="ml" style="color:var(--color-text-success)">estado al salir por Pb</div><div class="mv">${fu(s.usdcAtPb)}</div><div class="mv2" style="color:${gainCol}">${s.gainPb>=0?'+':''}${fu(s.gainPb)} (${fpct(s.gainPctPb,2)})</div><div class="ms">${fu(s.usdcAtPb)} USDC · 100% USDC a precio ${fu(s.Pb)}</div></div>
+    </div>`;
+}
+
+function buildPool5Compare(curr,fut){
+  if(!curr.valid||!fut.valid)return `<div class="cd-warn" style="font-size:12px">No se puede comparar — revisa que ambos pools sean válidos.</div>`;
+  const dWidth=fut.width-curr.width;
+  const dCE=fut.CE-curr.CE;
+  const dApr=(fut.effApr-curr.effApr)*100;
+  const dFees30=fut.fees30-curr.fees30;
+  const dValPa=fut.valAtPa-curr.valAtPa;
+  const dValPb=fut.usdcAtPb-curr.usdcAtPb;
+  const dEth=fut.pos.eth-curr.pos.eth;
+  const dUsdc=fut.pos.usdc-curr.pos.usdc;
+  const sign=(n)=>n>=0?'+':'';
+  const col=(n)=>n>=0?'var(--color-text-success)':'var(--color-text-danger)';
+  // veredicto simple basado en APR y exit Pa
+  const verdictApr=dApr>0?'mejor APR':'menor APR';
+  const verdictRisk=dWidth>0?'menos riesgo de salida':'más riesgo de salida';
+  return `
+    <div class="g4" style="margin-bottom:10px">
+      <div class="cd-comp"><div class="ml">Δ amplitud · CE</div><div class="mv" style="color:${col(-dWidth)}">${sign(dWidth)}${f0(dWidth,1)}%</div><div class="mv2" style="color:${col(dCE)}">${sign(dCE)}${f0(dCE,1)}× CE</div><div class="ms">rango ${dWidth>0?'más ancho':'más estrecho'} (${verdictRisk})</div></div>
+      <div class="cd-comp"><div class="ml">Δ APR · fees 30d</div><div class="mv" style="color:${col(dApr)}">${sign(dApr)}${f0(dApr,1)}%</div><div class="mv2" style="color:${col(dFees30)}">${sign(dFees30)}${fu(dFees30)}</div><div class="ms">${verdictApr} (${sign(dApr)}${f0(dApr,1)}%/año)</div></div>
+      <div class="cd-comp"><div class="ml">Δ composición actual</div><div class="mv" style="font-size:13px">${dEth>=0?'+':''}${f0(dEth,4)} ETH</div><div class="mv2">${dUsdc>=0?'+':''}${fu(dUsdc)} USDC</div><div class="ms">${Math.abs(dEth)>0?(dEth>0?'comprar ETH':'vender ETH'):'sin cambio'} para reajustar</div></div>
+      <div class="cd-comp"><div class="ml">Δ exits Pa / Pb</div><div class="mv2" style="color:${col(dValPa)};font-size:13px">Pa: ${sign(dValPa)}${fu(dValPa)}</div><div class="mv2" style="color:${col(dValPb)};font-size:13px">Pb: ${sign(dValPb)}${fu(dValPb)}</div><div class="ms">cambio en valor en cada extremo</div></div>
+    </div>`;
+}
+
+// ═══════════ TOGGLES ═══════════
+let paMode='pct',paFutMode='usd',pbFutMode='usd';
+
+document.getElementById('paMode-pct').addEventListener('click',()=>setPaMode('pct'));
+document.getElementById('paMode-usd').addEventListener('click',()=>setPaMode('usd'));
+function setPaMode(mode){
+  paMode=mode;
+  document.getElementById('paMode-pct').classList.toggle('active',mode==='pct');
+  document.getElementById('paMode-usd').classList.toggle('active',mode==='usd');
+  document.getElementById('paNewPctInput').style.display=mode==='pct'?'':'none';
+  document.getElementById('paNewUsdInput').style.display=mode==='usd'?'':'none';
+  const inp=getInputs(),P_act=getCurrentPrecioActual(inp);
+  if(mode==='usd'){const pct=parseFloat(document.getElementById('paNewPctInput').value)||-5;document.getElementById('paNewUsdInput').value=f0(P_act*(1+pct/100),0);}
+  else{const usd=parseFloat(document.getElementById('paNewUsdInput').value);if(isFinite(usd))document.getElementById('paNewPctInput').value=f0((usd/P_act-1)*100,1);}
+  render();
+}
+
+document.getElementById('paFutMode-usd').addEventListener('click',()=>setPaFutMode('usd'));
+document.getElementById('paFutMode-pct').addEventListener('click',()=>setPaFutMode('pct'));
+function setPaFutMode(mode){
+  paFutMode=mode;
+  document.getElementById('paFutMode-usd').classList.toggle('active',mode==='usd');
+  document.getElementById('paFutMode-pct').classList.toggle('active',mode==='pct');
+  document.getElementById('paFutUsdInput').style.display=mode==='usd'?'':'none';
+  document.getElementById('paFutPctInput').style.display=mode==='pct'?'':'none';
+  const P5=parseFloat(document.getElementById('P5').value)||1800;
+  if(mode==='pct'){const usd=parseFloat(document.getElementById('paFutUsdInput').value);if(isFinite(usd))document.getElementById('paFutPctInput').value=f0((usd/P5-1)*100,1);}
+  else{const pct=parseFloat(document.getElementById('paFutPctInput').value);if(isFinite(pct))document.getElementById('paFutUsdInput').value=f0(P5*(1+pct/100),0);}
+  render();
+}
+
+document.getElementById('pbFutMode-usd').addEventListener('click',()=>setPbFutMode('usd'));
+document.getElementById('pbFutMode-pct').addEventListener('click',()=>setPbFutMode('pct'));
+function setPbFutMode(mode){
+  pbFutMode=mode;
+  document.getElementById('pbFutMode-usd').classList.toggle('active',mode==='usd');
+  document.getElementById('pbFutMode-pct').classList.toggle('active',mode==='pct');
+  document.getElementById('pbFutUsdInput').style.display=mode==='usd'?'':'none';
+  document.getElementById('pbFutPctInput').style.display=mode==='pct'?'':'none';
+  const P5=parseFloat(document.getElementById('P5').value)||1800;
+  if(mode==='pct'){const usd=parseFloat(document.getElementById('pbFutUsdInput').value);if(isFinite(usd))document.getElementById('pbFutPctInput').value=f0((usd/P5-1)*100,1);}
+  else{const pct=parseFloat(document.getElementById('pbFutPctInput').value);if(isFinite(pct))document.getElementById('pbFutUsdInput').value=f0(P5*(1+pct/100),0);}
+  render();
+}
+
+function getCurrentPrecioActual(inp){
+  let P_actual=parseFloat(document.getElementById('precioActual').value);
+  if(!isFinite(P_actual)||document.getElementById('precioActual').value.trim()==='')P_actual=inp.Pa;
+  return P_actual;
+}
+
+function getInputs(){
+  return{
+    C0:parseFloat(document.getElementById('C0').value)||1000,
+    P0:parseFloat(document.getElementById('P0').value)||1800,
+    Pa:parseFloat(document.getElementById('Pa').value)||1710,
+    Pb:parseFloat(document.getElementById('Pb').value)||2070,
+    baseAprPct:parseFloat(document.getElementById('baseApr').value)||2.63,
+    targetPrice:parseFloat(document.getElementById('targetPrice').value)||2000,
+    pbManualPct:parseFloat(document.getElementById('pbManual').value)||50,
+    reinject:parseFloat(document.getElementById('reinject').value)||0,
+    paFallPct:parseFloat(document.getElementById('paFallPct').value)||-5,
+    pbFallPct:parseFloat(document.getElementById('pbFallPct').value)||15,
+    capPool5:parseFloat(document.getElementById('capPool5').value)||1000,
+    P5:parseFloat(document.getElementById('P5').value)||1800,
+    Pa5cur:parseFloat(document.getElementById('Pa5cur').value)||1710,
+    Pb5cur:parseFloat(document.getElementById('Pb5cur').value)||2070
+  };
+}
+
+function render(){
+  const inp=getInputs();
+  const {C0,P0,Pa,Pb,baseAprPct,targetPrice,pbManualPct,reinject,paFallPct,pbFallPct,capPool5,P5,Pa5cur,Pb5cur}=inp;
+  const baseApr=baseAprPct/100;
+  
+  // ═══ SECCIÓN 1 ═══
+  const paOldPct=(Pa/P0-1)*100,pbOldPct=(Pb/P0-1)*100,widthInit=pbOldPct-paOldPct;
+  document.getElementById('Pa-pct').textContent=`${fpct(paOldPct,2)} desde P0`;
+  document.getElementById('Pb-pct').textContent=`${fpct(pbOldPct,2)} desde P0`;
+  let valid=Pa<P0&&P0<Pb&&Pa>0;
+  let L0=0,init_pos={eth:0,usdc:0,val:0},CE_init=0;
+  if(valid){L0=calcL(C0,P0,Pa,Pb);init_pos=calcPos(P0,Pa,Pb,L0);CE_init=calcCE(paOldPct,pbOldPct);}
+  
+  document.getElementById('d-comp-init').textContent=valid?`${f0(init_pos.eth,4)} ETH`:'Pa < P0 < Pb requerido';
+  document.getElementById('d-comp-init-sub').textContent=valid?`+ ${fu(init_pos.usdc)} USDC`:'—';
+  document.getElementById('d-l-init').textContent=valid?f0(L0,2):'—';
+  document.getElementById('d-width-init').textContent=valid?`${f0(widthInit,1)}%`:'—';
+  document.getElementById('d-width-init-sub').textContent=valid?`${fu(Pa)} — ${fu(Pb)}`:'—';
+  document.getElementById('d-ce-init').textContent=valid?`${f0(CE_init,1)}×`:'—';
+  
+  const effApr_init=baseApr*CE_init,monthlyPct_init=effApr_init/12*100,dailyFees_init=C0*effApr_init/365,fees30_init=dailyFees_init*30;
+  document.getElementById('d-fees30').textContent=valid?fu(fees30_init):'—';
+  document.getElementById('d-feesDay').textContent=valid?`${fu(dailyFees_init)}/día`:'—';
+  document.getElementById('d-aprY').textContent=valid?`${f0(effApr_init*100,1)}%`:'—';
+  document.getElementById('d-aprM').textContent=valid?`${f0(monthlyPct_init,2)}% / mes`:'—';
+  
+  const exitPa=valid?exitValuePa(C0,P0,Pa,Pb):{eth:0,val:0};
+  const C1_pa=exitPa.val,ethAtPa=exitPa.eth,lossUsd=C1_pa-C0,lossPct=(C1_pa/C0-1)*100,hodl=ethAtPa*P0;
+  document.getElementById('d-c1').textContent=valid?fu(C1_pa):'—';
+  document.getElementById('d-c1-sub').textContent=valid?`a precio ${fu(Pa)}/ETH`:'—';
+  document.getElementById('d-loss').textContent=valid?`${lossUsd>=0?'+':''}${fu(lossUsd)}`:'—';
+  document.getElementById('d-loss').style.color=lossUsd>=0?'var(--color-text-success)':'var(--color-text-danger)';
+  document.getElementById('d-loss-pct').textContent=valid?`${fpct(lossPct,2)} sobre C0`:'—';
+  document.getElementById('d-comp-exit-pa').textContent=valid?`${f0(ethAtPa,4)} ETH`:'—';
+  document.getElementById('d-hodl').textContent=valid?fu(hodl):'—';
+  document.getElementById('d-hodl-sub').textContent=valid?`si ETH vuelve a P0=${fu(P0)}`:'—';
+  
+  const exitPb=valid?exitValuePb(C0,P0,Pa,Pb):{usdc:0,val:0};
+  const C1_pb=exitPb.val,usdcAtPb=exitPb.usdc,gainUsd=C1_pb-C0,gainPct=(C1_pb/C0-1)*100;
+  const avgPriceInit=valid&&ethAtPa>0?usdcAtPb/ethAtPa:NaN;
+  document.getElementById('d-c1pb').textContent=valid?fu(C1_pb):'—';
+  document.getElementById('d-c1pb-sub').textContent=valid?`a precio ${fu(Pb)}/ETH`:'—';
+  document.getElementById('d-gain').textContent=valid?`${gainUsd>=0?'+':''}${fu(gainUsd)}`:'—';
+  document.getElementById('d-gain').style.color=gainUsd>=0?'var(--color-text-success)':'var(--color-text-danger)';
+  document.getElementById('d-gain-pct').textContent=valid?`${fpct(gainPct,2)} sobre C0`:'—';
+  document.getElementById('d-comp-exit-pb').textContent=valid?`${fu(usdcAtPb)}`:'—';
+  document.getElementById('d-avgPrice').textContent=valid&&isFinite(avgPriceInit)?fu(avgPriceInit):'—';
+  document.getElementById('d-avgPrice-sub').textContent=valid?`= √(${fu(Pa)}×${fu(Pb)})`:'USDC al Pb / ETH al Pa';
+  
+  // ═══ SECCIÓN 2 ═══
+  const capActualEl=document.getElementById('capActual'),precioActualEl=document.getElementById('precioActual');
+  let C_actual=parseFloat(capActualEl.value);
+  if(!isFinite(C_actual)||capActualEl.value.trim()===''){C_actual=C1_pa;capActualEl.placeholder=f0(C1_pa,0);}
+  let P_actual=parseFloat(precioActualEl.value);
+  if(!isFinite(P_actual)||precioActualEl.value.trim()===''){P_actual=Pa;precioActualEl.placeholder=f0(Pa,0);}
+  document.getElementById('capActualHint').textContent=`default = ${fu(C1_pa)}`;
+  document.getElementById('precioActualHint').textContent=`default = ${fu(Pa)}`;
+  
+  let paNewPct,Pa_new;
+  if(paMode==='pct'){paNewPct=parseFloat(document.getElementById('paNewPctInput').value)||-5;Pa_new=P_actual*(1+paNewPct/100);document.getElementById('paNewHint').textContent=`= ${fu(Pa_new)} USD`;}
+  else{Pa_new=parseFloat(document.getElementById('paNewUsdInput').value)||(P_actual*0.95);paNewPct=(Pa_new/P_actual-1)*100;document.getElementById('paNewHint').textContent=`= ${fpct(paNewPct,2)} desde precio actual`;}
+  
+  const tgtPctActual=(targetPrice/P_actual-1)*100;
+  document.getElementById('targetPctHint').textContent=`${fpct((targetPrice/P0-1)*100,1)} vs P0 · ${fpct(tgtPctActual,1)} vs actual`;
+  document.getElementById('d-c0-mirror').textContent=fu(C0);
+  
+  const ethDisponible=C_actual/P_actual;
+  const sol_s2=solvePbForRecovery(C0,C_actual,P_actual,Pa_new,targetPrice);
+  document.getElementById('solution-card').innerHTML=buildSolutionHTML({sol:sol_s2,C_target:C0,C_capital:C_actual,P_actual,Pa_new,paNewPct,baseApr,label:'solución',isReinjection:false,ethDisponible,reinjAmount:0});
+  
+  // ═══ SECCIÓN 3 ═══
+  const Pb_manual=P_actual*(1+pbManualPct/100);
+  const final_at_target=projectedValue(C_actual,P_actual,Pa_new,Pb_manual,targetPrice);
+  const recovered=final_at_target.val,recoveryGap=recovered-C0,recoveryPct=(recovered/C0-1)*100;
+  const status=recovered>=C0?'<span class="pill pill-g">recupera C0</span>':'<span class="pill pill-r">no recupera</span>';
+  const gapColor=recoveryGap>=0?'color:var(--color-text-success)':'color:var(--color-text-danger)';
+  document.getElementById('pbManualResult').innerHTML=`<div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Pb = ${fu(Pb_manual)} (${fpct(pbManualPct,1)} desde actual)</div><div style="margin-top:6px;font-size:12px">A ${fu(targetPrice)}: <strong>${fu(recovered)}</strong> ${status}</div><div class="ms" style="margin-top:3px;${gapColor}">${recoveryGap>=0?'+':''}${fu(recoveryGap)} vs C0 (${fpct(recoveryPct,1)})</div>`;
+  
+  const priceLevels=[P_actual*0.95,P_actual,P_actual*1.05,P_actual*1.1,P_actual*1.2,Pa,P0*0.95,P0,P0*1.05,P0*1.1,P0*1.2,targetPrice,P0*1.5,P0*2.0].filter((v,i,a)=>v>0&&a.findIndex(x=>Math.abs(x-v)/v<0.005)===i).sort((a,b)=>a-b);
+  let htmlP=`<thead><tr><th>Precio ETH</th><th>vs actual</th><th>vs P0</th><th>Estado pool</th><th>Valor pool</th><th>ETH</th><th>USDC</th><th>vs C0 ($)</th><th>vs C0 (%)</th></tr></thead><tbody>`;
+  priceLevels.forEach(p=>{
+    const proj=projectedValue(C_actual,P_actual,Pa_new,Pb_manual,p);
+    const stateTag=p<=Pa_new?'<span class="pill pill-r">debajo Pa</span>':p>=Pb_manual?'<span class="pill pill-w">arriba Pb</span>':'<span class="pill pill-g">en rango</span>';
+    const gapVal=proj.val-C0,gapPctR=(proj.val/C0-1)*100;
+    const gapStyle=gapVal>=0?'color:var(--color-text-success)':'color:var(--color-text-danger)';
+    const isTarget=Math.abs(p-targetPrice)/targetPrice<0.005;
+    htmlP+=`<tr class="${isTarget?'recover':''}"><td><strong>${fu(p)}</strong></td><td>${fpct((p/P_actual-1)*100,1)}</td><td>${fpct((p/P0-1)*100,1)}</td><td>${stateTag}</td><td>${fu(proj.val)}</td><td>${f0(proj.eth,4)}</td><td>${fu(proj.usdc)}</td><td style="${gapStyle}">${gapVal>=0?'+':''}${fu(gapVal)}</td><td style="${gapStyle};font-weight:500">${fpct(gapPctR,1)}</td></tr>`;
+  });
+  htmlP+='</tbody>';
+  document.getElementById('tbl-proj').innerHTML=htmlP;
+  
+  // ═══ SECCIÓN 4·a ═══
+  const C_actual_rein=C_actual+reinject,C0_target_rein=C0+reinject;
+  document.getElementById('d-cap-rein').textContent=fu(C_actual_rein);
+  document.getElementById('d-cap-rein-sub').textContent=`${fu(C_actual)} + ${fu(reinject)}`;
+  document.getElementById('d-c0-rein').textContent=fu(C0_target_rein);
+  document.getElementById('d-c0-rein-sub').textContent=`${fu(C0)} + ${fu(reinject)}`;
+  document.getElementById('d-pa-h').textContent=fu(Pa_new);
+  document.getElementById('d-pa-h-sub').textContent=fpct(paNewPct,1)+' desde actual';
+  document.getElementById('d-tp-h').textContent=fu(targetPrice);
+  document.getElementById('d-tp-h-sub').textContent=fpct(tgtPctActual,1)+' desde actual';
+  const sol_s4a=solvePbForRecovery(C0_target_rein,C_actual_rein,P_actual,Pa_new,targetPrice);
+  document.getElementById('solution-card-rein').innerHTML=buildSolutionHTML({sol:sol_s4a,C_target:C0_target_rein,C_capital:C_actual_rein,P_actual,Pa_new,paNewPct,baseApr,label:'solución con reinyección',isReinjection:true,ethDisponible,prevPbResult:sol_s2,reinjAmount:reinject});
+  
+  // ═══ SECCIÓN 4·b ═══
+  const priceFallEl=document.getElementById('priceFall'),priceFallSlider=document.getElementById('priceFallSlider');
+  let X=parseFloat(priceFallEl.value);
+  if(!isFinite(X)||priceFallEl.value.trim()===''){X=P_actual*0.85;priceFallEl.placeholder=f0(X,0);}
+  priceFallSlider.max=f0(P_actual,0);priceFallSlider.min=f0(P_actual*0.3,0);
+  if(!priceFallSlider.value||priceFallSlider.value==='')priceFallSlider.value=X;
+  document.getElementById('priceFallHint').textContent=`${fpct((X/P_actual-1)*100,1)} desde actual · ${fpct((X/P0-1)*100,1)} desde P0`;
+  const Pa_fall=X*(1+paFallPct/100),Pb_fall=X*(1+pbFallPct/100),fallWidth=pbFallPct-paFallPct;
+  document.getElementById('d-fall-width').textContent=`${f0(fallWidth,1)}%`;
+  document.getElementById('d-fall-rangeUsd').textContent=`${fu(Pa_fall)} — ${fu(Pb_fall)}`;
+  document.getElementById('d-eth-held').textContent=`${f0(ethDisponible,4)} ETH`;
+  document.getElementById('d-eth-held-sub').textContent=`= ${fu(C_actual)} / ${fu(P_actual)}`;
+  const fallResult=calcReinjectionNeeded(C0,ethDisponible,X,Pa_fall,Pb_fall,targetPrice);
+  let fallHtml='';
+  if(fallResult.R===null||!isFinite(fallResult.R)){
+    fallHtml=`<div class="cd-warn"><div class="ml" style="color:var(--color-text-warning)">escenario imposible</div><div style="margin-top:6px;font-size:12px">Razón: ${fallResult.reason}.</div></div>`;
+  } else {
+    const R=fallResult.R,C_held=fallResult.C_held,C_total=C_held+R,C0_target_fall=C0+Math.max(R,0);
+    const L_fall=calcL(C_total,X,Pa_fall,Pb_fall),init_fall=calcPos(X,Pa_fall,Pb_fall,L_fall);
+    const CE_fall=calcCE(paFallPct,pbFallPct),effApr_fall=baseApr*CE_fall,monthlyPct_fall=effApr_fall/12*100;
+    const dailyFees_fall=C_total*effApr_fall/365,fees30_fall=dailyFees_fall*30;
+    const eth_to_sell_fall=ethDisponible-init_fall.eth;
+    const ethSellLabel_fall=eth_to_sell_fall>=0?`<strong>vender</strong> ${f0(eth_to_sell_fall,4)} ETH ≈ ${fu(eth_to_sell_fall*X)}`:`<strong>comprar</strong> ${f0(Math.abs(eth_to_sell_fall),4)} ETH ≈ ${fu(Math.abs(eth_to_sell_fall)*X)}`;
+    const Rsign=R>=0?'reinyectar':'exceso de capital',Rcolor=R>=0?'var(--color-text-warning)':'var(--color-text-success)';
+    const Rmsg=R>=0?`Necesitas tener guardado <strong>${fu(R)}</strong> en USD si ETH cae a ${fu(X)}.`:`Tu capital ${fu(C_held)} ya excede lo necesario. Tienes <strong>${fu(Math.abs(R))}</strong> de margen.`;
+    fallHtml=`<div class="cd-success" style="background:${R>=0?'var(--color-background-warning)':'var(--color-background-success)'};border-color:${R>=0?'var(--color-border-warning)':'var(--color-border-success)'}">
+      <div class="ml" style="color:${Rcolor}">${Rsign} para abrir pool ${fu(Pa_fall)} — ${fu(Pb_fall)} si ETH cae a ${fu(X)}</div>
+      <div class="g3" style="margin-top:10px;margin-bottom:10px">
+        <div><div class="ms">reinyección requerida</div><div class="mv" style="color:${Rcolor};font-size:24px">${R>=0?fu(R):'-'+fu(Math.abs(R))}</div><div class="ms">${R>=0?'USD a guardar':'capital sobrante'}</div></div>
+        <div><div class="ms">capital ETH al precio caído</div><div class="mv" style="font-size:18px">${fu(C_held)}</div><div class="ms">${f0(ethDisponible,4)} ETH × ${fu(X)}</div></div>
+        <div><div class="ms">capital total nueva pool</div><div class="mv" style="font-size:18px">${fu(C_total)}</div><div class="ms">${R>=0?'ETH valuado + reinyección':'solo ETH valuado'}</div></div>
+      </div>
+      <div style="font-size:12px;color:var(--color-text-secondary);padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-bottom:10px">${Rmsg}</div>
+      <div class="g3" style="margin-bottom:10px">
+        <div class="cd-comp"><div class="ml">composición pool al armar</div><div class="mv" style="font-size:14px">${f0(init_fall.eth,4)} ETH</div><div class="mv2">+ ${fu(init_fall.usdc)} USDC</div><div class="ms">al precio ${fu(X)}</div></div>
+        <div class="cd-comp"><div class="ml">acción para armar</div><div class="mv" style="font-size:13px">${ethSellLabel_fall}</div><div class="ms">tienes ${f0(ethDisponible,4)} ETH${R>0?' + '+fu(R)+' USDC':''}</div></div>
+        <div class="cd-comp"><div class="ml">precio promedio acumulado</div><div class="mv">${fu(Math.sqrt(Pa_fall*Pb_fall))}</div><div class="ms">CE ${f0(CE_fall,1)}×</div></div>
+      </div>
+      <div class="g2">
+        <div class="cd-fees"><div class="ml">fees esperados</div><div class="mv" style="color:var(--color-text-success)">${fu(fees30_fall)}</div><div class="mv2" style="color:var(--color-text-success)">${fu(dailyFees_fall)}/día</div><div class="ms">30 días · CE ${f0(CE_fall,1)}×</div></div>
+        <div class="cd-fees"><div class="ml">APR efectivo</div><div class="mv" style="color:var(--color-text-success)">${f0(effApr_fall*100,1)}%</div><div class="mv2" style="color:var(--color-text-success)">${f0(monthlyPct_fall,2)}% / mes</div><div class="ms">recuperación ${fu(C0_target_fall)} a ${fu(targetPrice)}</div></div>
+      </div>
+    </div>`;
+  }
+  document.getElementById('fall-solution-card').innerHTML=fallHtml;
+  
+  // ═══ SECCIÓN 5 ═══
+  document.getElementById('Pa5cur-pct').textContent=`${fpct((Pa5cur/P5-1)*100,2)} desde P actual`;
+  document.getElementById('Pb5cur-pct').textContent=`${fpct((Pb5cur/P5-1)*100,2)} desde P actual`;
+  
+  let Pa5fut,Pb5fut;
+  if(paFutMode==='usd'){
+    Pa5fut=parseFloat(document.getElementById('paFutUsdInput').value)||1620;
+    document.getElementById('paFutHint').textContent=`= ${fpct((Pa5fut/P5-1)*100,2)} desde P actual`;
+  } else {
+    const pct=parseFloat(document.getElementById('paFutPctInput').value)||-10;
+    Pa5fut=P5*(1+pct/100);
+    document.getElementById('paFutHint').textContent=`= ${fu(Pa5fut)} USD`;
+  }
+  if(pbFutMode==='usd'){
+    Pb5fut=parseFloat(document.getElementById('pbFutUsdInput').value)||2160;
+    document.getElementById('pbFutHint').textContent=`= ${fpct((Pb5fut/P5-1)*100,2)} desde P actual`;
+  } else {
+    const pct=parseFloat(document.getElementById('pbFutPctInput').value)||20;
+    Pb5fut=P5*(1+pct/100);
+    document.getElementById('pbFutHint').textContent=`= ${fu(Pb5fut)} USD`;
+  }
+  
+  const curr5=buildPool5State(capPool5,P5,Pa5cur,Pb5cur,baseApr);
+  const fut5=buildPool5State(capPool5,P5,Pa5fut,Pb5fut,baseApr);
+  document.getElementById('pool5-current').innerHTML=buildPool5HTML(curr5);
+  document.getElementById('pool5-future').innerHTML=buildPool5HTML(fut5);
+  document.getElementById('pool5-compare').innerHTML=buildPool5Compare(curr5,fut5);
+}
+
+// LISTENERS
+document.getElementById('pbManualSlider').addEventListener('input',function(){document.getElementById('pbManual').value=this.value;render();});
+document.getElementById('pbManual').addEventListener('input',function(){document.getElementById('pbManualSlider').value=this.value;render();});
+document.getElementById('reinjectSlider').addEventListener('input',function(){document.getElementById('reinject').value=this.value;render();});
+document.getElementById('reinject').addEventListener('input',function(){document.getElementById('reinjectSlider').value=this.value;render();});
+document.getElementById('priceFallSlider').addEventListener('input',function(){document.getElementById('priceFall').value=this.value;render();});
+document.getElementById('priceFall').addEventListener('input',function(){const v=parseFloat(this.value);if(isFinite(v))document.getElementById('priceFallSlider').value=v;render();});
+document.getElementById('paFallSlider').addEventListener('input',function(){document.getElementById('paFallPct').value=this.value;render();});
+document.getElementById('paFallPct').addEventListener('input',function(){document.getElementById('paFallSlider').value=this.value;render();});
+document.getElementById('pbFallSlider').addEventListener('input',function(){document.getElementById('pbFallPct').value=this.value;render();});
+document.getElementById('pbFallPct').addEventListener('input',function(){document.getElementById('pbFallSlider').value=this.value;render();});
+
+['C0','P0','Pa','Pb','baseApr','capActual','precioActual','paNewPctInput','paNewUsdInput','targetPrice','pbManual','reinject','priceFall','paFallPct','pbFallPct','capPool5','P5','Pa5cur','Pb5cur','paFutUsdInput','paFutPctInput','pbFutUsdInput','pbFutPctInput'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+render();
+</script>
